@@ -1,0 +1,43 @@
+# Unreal Engine
+Binaries/
+Intermediate/
+Saved/
+*.sln
+*.VC.db
+*.VC.db-shm
+*.VC.db-wal
+
+# Visual Studio
+.vs/
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+Debug/
+Release/
+x64/
+x86/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build output
+build/
+dist/
+*.exe
+*.dll (кроме готовых релизов)
+*.lib
+
+# Logs
+*.log
+
+# Временные файлы
+*.tmp
+*.temp

@@ -1,0 +1,26 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "Palworld Living Ecosystem",
+	"Description": "Добавляет динамическую, самоуправляющуюся экосистему в Palworld с охотой, популяциями, естественным отбором и случайными событиями.",
+	"Category": "Gameplay",
+	"CreatedBy": "Living Ecosystem Team",
+	"CreatedByURL": "https://nexusmods.com",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"EngineVersion": "5.4.0",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"IsExperimentalVersion": false,
+	"IsLocalized": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "Livingworld",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

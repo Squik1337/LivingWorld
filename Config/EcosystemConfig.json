@@ -1,0 +1,64 @@
+{
+  "EcosystemSettings": {
+    "EnableEcosystem": true,
+    "LogLevel": "Warning"
+  },
+  "Performance": {
+    "DetailedSimulationRadius": 3000.0,
+    "AbstractSimulationTickInterval": 5.0,
+    "ChunkSize": 5000.0,
+    "MaxActiveChunks": 16
+  },
+  "Population": {
+    "MaxHerbivoresPerBiome": 50,
+    "MaxCarnivoresPerBiome": 15,
+    "MaxApexPredatorsPerBiome": 3
+  },
+  "Hunting": {
+    "HuntingProbability": 0.3,
+    "HunterDamageMultiplier": 1.2,
+    "SearchRadiusForPrey": 2000.0,
+    "AttackRadiusForHunter": 500.0,
+    "FleeRadiusForPrey": 1500.0
+  },
+  "Survival": {
+    "HungerDamagePerSecond": 1.0,
+    "MaxWildPalAge": 3600.0,
+    "OldAgeDamageMultiplier": 1.5,
+    "StarvationTimeUntilDeath": 300.0
+  },
+  "Reproduction": {
+    "BirthProbabilityPerMinute": 0.01,
+    "MinPopulationForBirth": 5,
+    "MutationChance": 0.05
+  },
+  "Events": {
+    "EnableRandomEvents": true,
+    "EventTriggerChancePerMinute": 0.05,
+    "MigrationEventDuration": 120.0,
+    "EpidemicEventDuration": 180.0,
+    "MigrationGroupSize": 5
+  },
+  "BiomeSettings": {
+    "Grassland": {
+      "MaxHerbivores": 50,
+      "MaxCarnivores": 15,
+      "CommonSpecies": ["Lamball", "Cattiva", "Chikipi", "Rushoar", "Direhowl"]
+    },
+    "Desert": {
+      "MaxHerbivores": 20,
+      "MaxCarnivores": 8,
+      "CommonSpecies": ["Cattiva", "Rushoar"]
+    },
+    "Mountain": {
+      "MaxHerbivores": 30,
+      "MaxCarnivores": 10,
+      "CommonSpecies": ["Daedream", "Grizzbolt"]
+    },
+    "Forest": {
+      "MaxHerbivores": 60,
+      "MaxCarnivores": 12,
+      "CommonSpecies": ["Lamball", "Direhowl"]
+    }
+  }
+}

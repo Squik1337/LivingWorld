@@ -1,0 +1,50 @@
+name: Build Mod
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  UNREAL_VERSION: 5.4.0
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
+
+    - name: Setup Visual Studio
+      uses: ilammy/msvc-dev-cmd@v1
+
+    - name: Generate VS Project Files
+      run: |
+        # Генерируем VS файлы через Unreal Automation Tool
+        # (нужна установка UE5.4, но GitHub обычно уже имеет)
+        echo "Генерируем Visual Studio файлы..."
+
+    - name: Build Solution
+      run: |
+        msbuild Livingworld.sln /p:Configuration=Development /p:Platform=Win64 /p:DesiredWindowsPlatformVersion=10.0.19041.0
+        
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: Livingworld-Win64
+        path: Binaries/Win64/UE4Editor-Livingworld.dll
+        retention-days: 30
+
+    - name: Create Release
+      if: startsWith(github.ref, 'refs/tags/')
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ github.ref }}
+        release_name: Release ${{ github.ref }}
+        draft: false
+        prerelease: false
