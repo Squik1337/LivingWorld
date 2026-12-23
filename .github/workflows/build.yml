@@ -1,41 +1,50 @@
-name: Build Mod Release
+name: Create Release
 
 on:
   push:
     tags:
       - 'v*'
-  workflow_dispatch:
 
 jobs:
-  build:
+  create-release:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - name: Checkout code
+      uses: actions/checkout@v4
     
-    - name: Create Release Notes
-      run: |
-        echo "# Palworld Living Ecosystem v${GITHUB_REF#refs/tags/}" > RELEASE_BODY.md
-        echo "" >> RELEASE_BODY.md
-        echo "✓ 5 Main Systems" >> RELEASE_BODY.md
-        echo "✓ Hunting and Food Chains" >> RELEASE_BODY.md
-        echo "✓ Population Dynamics" >> RELEASE_BODY.md
-        echo "✓ Survival Mechanics" >> RELEASE_BODY.md
-        echo "✓ Random Events" >> RELEASE_BODY.md
-        echo "" >> RELEASE_BODY.md
-        echo "## Installation" >> RELEASE_BODY.md
-        echo "1. Download UE4Editor-Livingworld.dll" >> RELEASE_BODY.md
-        echo "2. Extract to: Palworld/Mods/Livingworld/Binaries/Win64/" >> RELEASE_BODY.md
-        echo "3. Launch Palworld" >> RELEASE_BODY.md
-        echo "4. Type '/ple_stats' in console to test" >> RELEASE_BODY.md
-
     - name: Create Release
-      uses: softprops/action-gh-release@v2
-      if: startsWith(github.ref, 'refs/tags/')
-      with:
-        body_path: RELEASE_BODY.md
-        draft: false
-        prerelease: contains(github.ref, 'beta') || contains(github.ref, 'alpha')
+      uses: actions/create-release@v1
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
+      with:
+        tag_name: ${{ github.ref }}
+        release_name: Palworld Living Ecosystem ${{ github.ref_name }}
+        body: |
+          # Palworld Living Ecosystem ${{ github.ref_name }}
+          
+          🌍 Living Ecosystem mod for Palworld
+          
+          ## Features
+          ✓ Hunting system with food chains
+          ✓ Population dynamics
+          ✓ Survival mechanics (hunger, age)
+          ✓ Random events (migration, wars, epidemics)
+          ✓ Optimized for performance
+          
+          ## Installation
+          1. Download the DLL from releases
+          2. Extract to: `Palworld/Mods/Livingworld/Binaries/Win64/`
+          3. Launch Palworld
+          4. Type `/ple_stats` in console to test
+          
+          ## Source Code
+          All source code is available in this repository.
+          
+          ## Requirements
+          - Palworld
+          - Windows 10/11
+          
+          Enjoy! 🎮
+        draft: false
+        prerelease: contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') || contains(github.ref_name, 'dev')
