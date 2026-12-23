@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
     
     - name: Create Release Notes
       run: |
@@ -24,13 +24,13 @@ jobs:
         echo "✓ Random Events" >> RELEASE_BODY.md
         echo "" >> RELEASE_BODY.md
         echo "## Installation" >> RELEASE_BODY.md
-        echo "1. Extract UE4Editor-Livingworld.dll" >> RELEASE_BODY.md
-        echo "2. Place in: Palworld/Mods/Livingworld/Binaries/Win64/" >> RELEASE_BODY.md
+        echo "1. Download UE4Editor-Livingworld.dll" >> RELEASE_BODY.md
+        echo "2. Extract to: Palworld/Mods/Livingworld/Binaries/Win64/" >> RELEASE_BODY.md
         echo "3. Launch Palworld" >> RELEASE_BODY.md
         echo "4. Type '/ple_stats' in console to test" >> RELEASE_BODY.md
 
     - name: Create Release
-      uses: softprops/action-gh-release@v1
+      uses: softprops/action-gh-release@v2
       if: startsWith(github.ref, 'refs/tags/')
       with:
         body_path: RELEASE_BODY.md
@@ -38,27 +38,4 @@ jobs:
         prerelease: contains(github.ref, 'beta') || contains(github.ref, 'alpha')
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-    - name: Upload Source Code
-      uses: softprops/action-gh-release@v1
-      if: startsWith(github.ref, 'refs/tags/')
-      with:
-        files: |
-          Source/**/*.h
-          Source/**/*.cpp
-          Config/**/*.json
-        draft: false
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-    - name: Create GitHub Issue for Compilation Status
-      uses: actions/github-script@v6
-      with:
-        script: |
-          github.rest.issues.createComment({
-            issue_number: 1,
-            owner: context.repo.owner,
-            repo: context.repo.repo,
-            body: '✅ Release created! Download the compiled mod from Releases tab.'
-          })
 
